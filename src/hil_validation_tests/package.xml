@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hil_validation_tests</name>
+  <version>0.1.0</version>
+  <description>Automated HIL fault-injection validation suite</description>
+  <maintainer email="dev@example.com">Robotics Engineer</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>hw_telemetry_bridge</exec_depend>
+  <exec_depend>system_watchdog_cpp</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>launch_testing_ros</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

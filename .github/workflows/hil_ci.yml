@@ -1,0 +1,25 @@
+name: ROS 2 HIL Build & Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-hil-test:
+    runs-on: [ self-hosted, linux, hil-bench ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build multi-stage ROS 2 Docker image
+        run: docker build -f docker/Dockerfile -t ros2-hil-watchdog:${{ github.sha }} .
+
+      - name: Run automated HIL fault-injection tests
+        run: |
+          docker run --rm ros2-hil-watchdog:${{ github.sha }} \
+            bash -c "source /opt/ros/jazzy/setup.bash && \
+                     source /ros2_ws/install/setup.bash && \
+                     colcon test --packages-select hil_validation_tests && \
+                     colcon test-result --verbose"
