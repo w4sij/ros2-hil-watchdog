@@ -108,3 +108,33 @@ docker run --rm ros2-hil-watchdog:local bash -c \
 - [ ] Connect physical AVR/ESP32 UART telemetry stream (`mock_mode:=false`)
 - [ ] Add `systemd` unit file for automatic stack startup on robot onboard PCs
 - [ ] Extend watchdog to monitor host CPU temperature and disk usage
+
+---
+
+## System Logic & Validation Flow
+
+### Watchdog State Machine
+```mermaid
+stateDiagram-v2
+    [*] --> WARN: Node Startup
+    WARN --> OK: First /robot/telemetry received
+    OK --> ERROR: Timeout > 250 ms
+    OK --> ERROR: Temp > 85.0 °C
+    ERROR --> OK: Valid telemetry restored (< 250 ms & <= 85 °C)
+```
+
+### CI Fault-Injection Sequence
+```mermaid
+sequenceDiagram
+    participant Test as launch_testing (CI)
+    participant Bridge as hw_telemetry_bridge (Py)
+    participant WD as system_watchdog (C++)
+
+    Bridge->>WD: /robot/telemetry (25 Hz)
+    WD-->>Test: /diagnostics [OK (0)]
+    Test->>Bridge: SetParameters (fault_inject=true)
+    Note over Bridge: Stops publishing telemetry
+    Note over WD: 250 ms timeout elapsed
+    WD-->>Test: /diagnostics [ERROR (2)]
+    Note over Test: Assert detection_ms < 600 ms (PASS)
+```
