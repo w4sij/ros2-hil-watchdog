@@ -1,0 +1,25 @@
+services:
+  telemetry_bridge:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ros2-hil-watchdog:local
+    container_name: hil_telemetry_bridge
+    network_mode: host
+    restart: unless-stopped
+    command: >
+      bash -c "source /opt/ros/jazzy/setup.bash &&
+               source /ros2_ws/install/setup.bash &&
+               ros2 run hw_telemetry_bridge telemetry_bridge --ros-args -p mock_mode:=true"
+
+  system_watchdog:
+    image: ros2-hil-watchdog:local
+    container_name: hil_system_watchdog
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - telemetry_bridge
+    command: >
+      bash -c "source /opt/ros/jazzy/setup.bash &&
+               source /ros2_ws/install/setup.bash &&
+               ros2 run system_watchdog_cpp watchdog_node"
