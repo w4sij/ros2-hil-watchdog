@@ -3,7 +3,7 @@
   <name>system_watchdog_cpp</name>
   <version>0.1.0</version>
   <description>Low-latency C++ system telemetry watchdog</description>
-  <maintainer email="dev@example.com">Robotics Engineer</maintainer>
+  <maintainer email="noreply@github.com">w4sij</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>rclcpp</depend>

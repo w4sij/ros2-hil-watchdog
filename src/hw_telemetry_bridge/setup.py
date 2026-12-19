@@ -12,8 +12,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Robotics Engineer',
-    maintainer_email='dev@example.com',
+    maintainer='w4sij',
+    maintainer_email='noreply@github.com',
     description='Hardware telemetry bridge',
     license='MIT',
     entry_points={
