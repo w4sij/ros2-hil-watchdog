@@ -6,6 +6,7 @@ services:
     image: ros2-hil-watchdog:local
     container_name: hil_telemetry_bridge
     network_mode: host
+    ipc: host
     restart: unless-stopped
     command: >
       bash -c "source /opt/ros/jazzy/setup.bash &&
@@ -16,6 +17,7 @@ services:
     image: ros2-hil-watchdog:local
     container_name: hil_system_watchdog
     network_mode: host
+    ipc: host
     restart: unless-stopped
     depends_on:
       - telemetry_bridge

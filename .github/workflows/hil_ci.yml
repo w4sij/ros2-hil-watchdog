@@ -13,13 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build multi-stage ROS 2 Docker image
-        run: docker build -f docker/Dockerfile -t ros2-hil-watchdog:${{ github.sha }} .
+      - name: Build test stage image
+        run: docker build --target test -f docker/Dockerfile -t ros2-hil-watchdog:test-${{ github.sha }} .
 
       - name: Run automated HIL fault-injection tests
-        run: |
-          docker run --rm ros2-hil-watchdog:${{ github.sha }} \
-            bash -c "source /opt/ros/jazzy/setup.bash && \
-                     source /ros2_ws/install/setup.bash && \
-                     colcon test --packages-select hil_validation_tests && \
-                     colcon test-result --verbose"
+        run: docker run --rm ros2-hil-watchdog:test-${{ github.sha }}
+
+      - name: Verify minimal runtime image build
+        run: docker build --target runtime -f docker/Dockerfile -t ros2-hil-watchdog:runtime-${{ github.sha }} .
