@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-hil-test:
-    runs-on: [ self-hosted, linux, hil-bench ]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
